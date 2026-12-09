@@ -1,6 +1,6 @@
 # symfony-git-ds
 
-Version: 3.0.32
+Version: 3.0.33
 
 A git repository's history drawn as a graph, read page after page as it is scrolled
 

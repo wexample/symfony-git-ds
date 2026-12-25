@@ -3,6 +3,7 @@
 namespace Wexample\SymfonyGitDs\Twig;
 
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Contracts\Service\ResetInterface;
 use Twig\Environment;
 use Twig\TwigFunction;
 use Wexample\SymfonyDesignSystem\Twig\AbstractTemplateExtension;
@@ -18,8 +19,14 @@ use Wexample\SymfonyLoader\Twig\ComponentsExtension;
  * - `git_activity_calendar({ class })`: its days as a contribution calendar,
  *   drawn on the server, standing up where its place is too narrow.
  */
-class GitActivityExtension extends AbstractTemplateExtension
+class GitActivityExtension extends AbstractTemplateExtension implements ResetInterface
 {
+    /**
+     * The year read for the page being drawn: a page prints its figures,
+     * then draws its calendar, and every provider would be asked twice.
+     */
+    private ?GitActivity $activityOfTheRequest = null;
+
     public function __construct(
         ComponentsExtension $componentsExtension,
         private readonly GitActivityService $activity,
@@ -60,6 +67,14 @@ class GitActivityExtension extends AbstractTemplateExtension
 
     public function gitActivity(): GitActivity
     {
-        return $this->activity->getActivity();
+        return $this->activityOfTheRequest ??= $this->activity->getActivity();
+    }
+
+    /**
+     * The next request reads the year anew.
+     */
+    public function reset(): void
+    {
+        $this->activityOfTheRequest = null;
     }
 }

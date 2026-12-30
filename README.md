@@ -1,6 +1,6 @@
 # symfony-git-ds
 
-Version: 4.0.1
+Version: 4.0.2
 
 A git repository's history drawn as a graph, read page after page as it is scrolled
 

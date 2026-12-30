@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-git-ds",
   "description": "A git repository's history drawn as a graph, read page after page as it is scrolled",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "type": "library",
   "license": "MIT",
   "autoload": {
